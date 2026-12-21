@@ -1,0 +1,26 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@emailjs/nodejs": "^5.0.2",
+    "@supabase/supabase-js": "^2.110.8",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "fs": "^0.0.1-security",
+    "handlebars": "^4.7.9",
+    "hashids": "^2.3.0",
+    "multer": "^2.2.0",
+    "papaparse": "^5.5.4",
+    "path": "^0.12.7",
+    "pdfkit": "^0.19.1",
+    "xlsx": "^0.18.5"
+  }
+}

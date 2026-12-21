@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">BMS</string>
+    <string name="catalogue_title">Catalogue</string>
+    <string name="tab_products">Products</string>
+    <string name="tab_services">Services</string>
+
+    <string name="pagination_info">Showing items %1$d-%2$d out of %3$d</string>
+    <string name="loading_catalogue">Loading catalogue…</string>
+    <string name="empty_products">No products found</string>
+    <string name="empty_services">No services found</string>
+    <string name="label_price">Price</string>
+    <string name="label_stock">Stock</string>
+    <string name="label_status">Status</string>
+    <string name="label_id">ID</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="stock_units">%1$d in stock</string>
+    <string name="out_of_stock">Out of stock</string>
+    <string name="error_loading_catalogue">Failed to load catalogue. Check your connection and Supabase config.</string>
+    <string name="supabase_not_configured">Please configure your Supabase URL and anon key in SupabaseConfig.java</string>
+</resources>

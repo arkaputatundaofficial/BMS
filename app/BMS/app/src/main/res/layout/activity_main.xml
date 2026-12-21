@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    tools:context=".activities.MainActivity">
+
+        <TextView
+            android:id="@+id/tvGreeting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary"
+            android:layout_marginBottom="40dp"
+            android:gravity="center"
+            android:text="Welcome!" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCatalogue"
+                android:layout_width="wrap_content"
+                android:layout_height="120dp"
+                android:layout_marginEnd="16dp"
+                android:backgroundTint="?attr/colorPrimary"
+                android:drawableTop="@drawable/ic_menu"
+                android:padding="24dp"
+                android:text="Catalogue"
+                android:textSize="18sp"
+                app:cornerRadius="16dp" />
+
+            <Button
+                android:id="@+id/btnEBill"
+                android:layout_width="wrap_content"
+                android:layout_height="120dp"
+                android:backgroundTint="?attr/colorSecondary"
+                android:drawableTop="@drawable/ic_add"
+                android:padding="24dp"
+                android:text="New Bill"
+                android:textSize="18sp"
+                app:cornerRadius="16dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/btnAttendance"
+                android:layout_width="wrap_content"
+                android:layout_height="120dp"
+                android:layout_marginEnd="16dp"
+                android:backgroundTint="?attr/colorPrimary"
+                android:drawableTop="@drawable/ic_check"
+                android:padding="24dp"
+                android:text="Attendance"
+                android:textSize="18sp"
+                android:visibility="gone"
+                tools:visibility="visible"
+                app:cornerRadius="16dp" />
+
+            <Button
+                android:id="@+id/btnCustomers"
+                android:layout_width="wrap_content"
+                android:layout_height="120dp"
+                android:backgroundTint="?attr/colorSecondary"
+                android:drawableTop="@drawable/ic_person"
+                android:padding="24dp"
+                android:text="Customers"
+                android:textSize="18sp"
+                app:cornerRadius="16dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Settings"
+            style="@style/Widget.MaterialComponents.Button.TextButton"/>
+
+</LinearLayout>

@@ -1,0 +1,490 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Standalone preview actions bar */
+.template-actions-bar {
+    width: 210mm;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.template-badge {
+    font-size: 15px;
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+.btn-template-download {
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-template-download:hover {
+    background: #4338ca;
+}
+
+/* Standard A4 Sheet */
+.invoice-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff;
+    padding: 16mm 18mm;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    display: block;
+    box-sizing: border-box;
+}
+
+/* Header */
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.brand-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4f46e5;
+    letter-spacing: -0.5px;
+}
+
+.brand-address {
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.brand-contact {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.invoice-meta-section {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.invoice-pill {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-radius: 4px;
+}
+
+.meta-item {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.meta-item-bold {
+    font-weight: 600;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+
+/* Customer & Billing Details Card */
+.details-section {
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.details-card {
+    border-radius: 8px;
+    padding: 14px 18px;
+    width: max-content;
+}
+
+.card-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.customer-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.customer-phone {
+    font-size: 13px;
+    color: #475569;
+}
+
+.service-salon-info {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* Items Table */
+.items-table-wrapper {
+    margin-bottom: 24px;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table th {
+    background: #f8fafc;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 2px solid #cbd5e1;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+.items-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.item-row:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+.col-num {
+    width: 38px;
+}
+
+.col-desc {
+    font-weight: 500;
+}
+
+.col-qty {
+    width: 60px;
+}
+
+.col-price {
+    width: 110px;
+}
+
+.col-total {
+    width: 120px;
+    font-weight: 600;
+}
+
+/* Summary / Totals Layout */
+.summary-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.notes-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.coins-banner {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.coins-symbol {
+    font-size: 20px;
+}
+
+.coins-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b45309;
+    text-transform: uppercase;
+}
+
+.coins-desc {
+    font-size: 13px;
+    font-weight: 500;
+    color: #92400e;
+}
+
+.thank-you-box {
+    text-align: center;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+}
+
+.thank-you-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.thank-you-text {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Totals Box */
+.totals-side {
+    width: 280px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.totals-val {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.discount-val {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.coins-val{
+    color: #047857;
+    font-weight: 600;
+}
+
+.totals-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 8px 0;
+}
+
+.grand-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 8px;
+}
+
+.grand-total-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.grand-total-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+/* Footer */
+.invoice-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+/* Utilities */
+.text-left {
+    text-align: left;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+/* Universal Multi-Page Rules (recognized by html2pdf and print) */
+.items-table-wrapper,
+.items-table {
+    page-break-inside: auto;
+    break-inside: auto;
+}
+
+.items-table thead {
+    display: table-header-group;
+}
+
+.item-row,
+tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+}
+
+.invoice-header,
+.details-section,
+.details-card,
+.summary-container,
+.totals-side,
+.notes-side,
+.coins-banner,
+.thank-you-box,
+.invoice-footer {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+}
+
+/* Applied during html2pdf export to clean boundaries */
+body.exporting-pdf {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.exporting-pdf .invoice-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+}
+
+body.exporting-pdf .no-print,
+body.exporting-pdf .template-actions-bar {
+    display: none !important;
+}
+
+/* Page & Print Styles for native browser print dialog */
+@page {
+    size: A4;
+    margin: 12mm 14mm;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+    }
+
+    .no-print,
+    .template-actions-bar {
+        display: none !important;
+    }
+
+    .invoice-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        display: block !important;
+    }
+
+    .items-table-wrapper {
+        margin-bottom: 24px;
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    .items-table {
+        width: 100%;
+        page-break-inside: auto;
+        break-inside: auto;
+    }
+
+    .items-table thead {
+        display: table-header-group !important;
+    }
+
+    .items-table tfoot {
+        display: table-footer-group !important;
+    }
+
+    .items-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: auto;
+    }
+
+    .invoice-header,
+    .details-section,
+    .details-card,
+    .summary-container,
+    .totals-side,
+    .notes-side,
+    .coins-banner,
+    .thank-you-box,
+    .invoice-footer {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}

@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/attendance/cron-trigger",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #{{INVOICE_ID}}</title>
+    <link rel="stylesheet" href="/views/invoiceWeb/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script id="invoice-data" type="application/json">{{INVOICE_JSON}}</script>
+</head>
+
+<body>
+    <div class="invoice-container">
+        <div id="invoice-content">
+            <div class="header">
+                <div class="brand">
+                    <h1>Kalimata Family Saloon</h1>
+                </div>
+                <div class="invoice-meta">
+                    <h2>INVOICE #{{INVOICE_ID}}</h2>
+                    <p>{{DATE}}</p>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-group">
+                    <label>Billed To</label>
+                    <p>{{NAME}} ({{PHONE}})</p>
+                </div>
+                <div class="detail-group">
+                    <label>Payment Method</label>
+                    <p>{{PAYMENT_MODE}}</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{ITEMS_HTML}}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="totals">
+                <div id="row-subtotal" class="total-row">
+                    <span>Subtotal</span>
+                    <span>₹{{SUBTOTAL}}</span>
+                </div>
+                <div id="row-global-discount" class="total-row">
+                    <span>Global Discount</span>
+                    <span>-₹{{PERCENTAGE_DISCOUNT}}</span>
+                </div>
+                <div id="row-coin-discount" class="total-row">
+                    <span id="label-coin-discount">Coins Redeemed</span>
+                    <span>-₹{{COIN_DISCOUNT}}</span>
+                </div>
+                <div id="row-manual-discount" class="total-row">
+                    <span>Manual Discount</span>
+                    <span>-₹{{ADDITIONAL_DISCOUNT}}</span>
+                </div>
+                <div id="row-coins-earned" class="total-row">
+                    <span>Coins Earned</span>
+                    <span id="val-coins-earned">+0</span>
+                </div>
+                <div id="row-total" class="total-row grand-total">
+                    <span>Total</span>
+                    <span>₹{{TOTAL}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" onclick="downloadPDF()" class="btn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Download PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Hidden Print/Export Sheet used strictly by downloadPDF() without any exposed web endpoint -->
+    <div id="invoice-pdf-export-wrapper" class="pdf-export-wrapper" aria-hidden="true">
+        <div id="invoice-template-root" class="invoice-sheet">
+            <div class="invoice-header">
+                <div class="brand-section">
+                    <h1 class="brand-title">Kalimata Family Saloon</h1>
+                    <p class="brand-address">Nandipikur More, P.o Adcconogar, <br>Saptagram, Hooghly - 712121</p>
+                    <p class="brand-contact">care@salonbms.com</p>
+                </div>
+                <div class="invoice-meta-section">
+                    <span class="invoice-pill">TAX INVOICE</span>
+                    <p class="meta-item">Invoice No: <span id="tpl-invoice-id" class="meta-item-bold">#{{INVOICE_ID}}</span></p>
+                    <p class="meta-item">Date: <span id="tpl-invoice-date" class="meta-item-bold">{{DATE}}</span></p>
+                    <p class="meta-item">Payment Mode: <span id="tpl-payment-mode" class="meta-item-bold">{{PAYMENT_MODE}}</span></p>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="details-card">
+                    <div class="card-title">Billed To</div>
+                    <div id="tpl-customer-name" class="customer-name">{{NAME}}</div>
+                    <div id="tpl-customer-phone" class="customer-phone">Phone: {{PHONE}}</div>
+                </div>
+            </div>
+
+            <div class="items-table-wrapper">
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th class="col-num text-center">#</th>
+                            <th class="col-desc text-left">Description</th>
+                            <th class="col-qty text-center">Qty</th>
+                            <th class="col-price text-right">Price</th>
+                            <th class="col-total text-right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tpl-items-body">
+                        {{TPL_ITEMS_HTML}}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-container">
+                <div class="notes-side"></div>
+                <div class="totals-side">
+                    <div class="totals-row">
+                        <span>Subtotal</span>
+                        <span id="tpl-subtotal" class="totals-val">₹{{SUBTOTAL}}</span>
+                    </div>
+
+                    <div id="tpl-row-global-discount" class="totals-row is-hidden">
+                        <span>Global Discount</span>
+                        <span id="tpl-global-discount" class="totals-val discount-val">-₹{{PERCENTAGE_DISCOUNT}}</span>
+                    </div>
+
+                    <div id="tpl-row-coin-discount" class="totals-row is-hidden">
+                        <span id="tpl-coin-discount-label">Coins Redeemed</span>
+                        <span id="tpl-coin-discount" class="totals-val discount-val">-₹{{COIN_DISCOUNT}}</span>
+                    </div>
+
+                    <div id="tpl-row-manual-discount" class="totals-row is-hidden">
+                        <span>Manual Discount</span>
+                        <span id="tpl-manual-discount" class="totals-val discount-val">-₹{{ADDITIONAL_DISCOUNT}}</span>
+                    </div>
+
+                    <div class="totals-divider"></div>
+
+                    <div class="grand-total-row">
+                        <span class="grand-total-label">Total Payable</span>
+                        <span id="tpl-total" class="grand-total-val">₹{{TOTAL}}</span>
+                    </div>
+
+                    <div id="tpl-row-coins-earned" class="totals-row is-hidden">
+                        <span>Coins Earned</span>
+                        <span id="tpl-coins-earned" class="totals-val coins-val">+0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="thank-you-box">
+                <div class="thank-you-title">Thank you for visiting us!</div>
+                <div class="thank-you-text">We look forward to serving you again. For inquiries or follow-up appointments, please reach out to our team.</div>
+            </div>
+
+            <div class="invoice-footer">
+                <p>This is a computer-generated tax invoice and receipt. No physical signature is required.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/views/invoiceWeb/script.js"></script>
+</body>
+
+</html>

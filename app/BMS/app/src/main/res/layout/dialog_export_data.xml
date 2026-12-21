@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Data to Export"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Checkboxes -->
+        <CheckBox
+            android:id="@+id/cbUsers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Users (Profiles)"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/cbCustomers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Customers"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/cbInvoices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Invoices"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/cbProducts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Products"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/cbServices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Services"
+            android:checked="true" />
+
+        <CheckBox
+            android:id="@+id/cbLoyaltyRules"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Loyalty Rules"
+            android:checked="true" />
+
+        <!-- Date Range Container (always visible) -->
+        <LinearLayout
+            android:id="@+id/llDateRangeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Date Range"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="?attr/colorPrimary"
+                android:layout_marginBottom="8dp" />
+
+            <Spinner
+                android:id="@+id/spDateRange"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp" />
+
+            <TextView
+                android:id="@+id/tvCustomDateRange"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="Click to select custom range"
+                android:textColor="?attr/colorAccent"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- Explanatory note text -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:text="* Date range filters are only applied to Users, Customers, and Invoices. Other tables will export all records."
+            android:textColor="?android:attr/textColorSecondary"
+            android:textStyle="italic"/>
+
+    </LinearLayout>
+</ScrollView>

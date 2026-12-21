@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #ID</title>
+    <link rel="stylesheet" href="template.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+        integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script id="template-invoice-data" type="application/json">{{INVOICE_JSON}}</script>
+</head>
+
+<body>
+    <!-- Optional actions bar visible when previewing the template page directly -->
+    <div class="template-actions-bar no-print">
+        <span class="template-badge">Invoice Template Preview</span>
+        <button type="button" class="btn-template-download" onclick="window.downloadPDF()">Download PDF</button>
+    </div>
+
+    <!-- Printable Invoice Sheet Root -->
+    <div id="invoice-template-root" class="invoice-sheet">
+        <!-- Top Header -->
+        <div class="invoice-header">
+            <div class="brand-section">
+                <h1 class="brand-title">Kalimata Family Saloon</h1>
+                <p class="brand-address">Nandipikur More, P.o Adcconogar, <br>Saptagram, Hooghly - 712121</p>
+                <p class="brand-contact">care@salonbms.com</p>
+            </div>
+            <div class="invoice-meta-section">
+                <span class="invoice-pill">TAX INVOICE</span>
+                <p class="meta-item">Invoice No: <span id="tpl-invoice-id" class="meta-item-bold">#INV-PREVIEW</span>
+                </p>
+                <p class="meta-item">Date: <span id="tpl-invoice-date" class="meta-item-bold">-- --- ----</span></p>
+                <p class="meta-item">Payment Mode: <span id="tpl-payment-mode" class="meta-item-bold">CASH</span></p>
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-section">
+            <div class="details-card">
+                <div class="card-title">Billed To</div>
+                <div id="tpl-customer-name" class="customer-name">Customer</div>
+                <div id="tpl-customer-phone" class="customer-phone">Phone: N/A</div>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="items-table-wrapper">
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th class="col-num text-center">#</th>
+                        <th class="col-desc text-left">Description</th>
+                        <th class="col-qty text-center">Qty</th>
+                        <th class="col-price text-right">Price</th>
+                        <th class="col-total text-right">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="tpl-items-body">
+                    <tr class="item-row">
+                        <td class="col-num text-center">1</td>
+                        <td class="col-desc">Service or Product Item</td>
+                        <td class="col-qty text-center">1</td>
+                        <td class="col-price text-right">₹0.00</td>
+                        <td class="col-total text-right">₹0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary & Totals -->
+        <div class="summary-container">
+            <div class="notes-side">
+
+            </div>
+
+            <div class="totals-side">
+                <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span id="tpl-subtotal" class="totals-val">₹0.00</span>
+                </div>
+
+                <div id="tpl-row-global-discount" class="totals-row is-hidden">
+                    <span>Global Discount</span>
+                    <span id="tpl-global-discount" class="totals-val discount-val">-₹0.00</span>
+                </div>
+
+                <div id="tpl-row-coin-discount" class="totals-row is-hidden">
+                    <span id="tpl-coin-discount-label">Coins Redeemed</span>
+                    <span id="tpl-coin-discount" class="totals-val discount-val">-₹0.00</span>
+                </div>
+
+                <div id="tpl-row-manual-discount" class="totals-row is-hidden">
+                    <span>Manual Discount</span>
+                    <span id="tpl-manual-discount" class="totals-val discount-val">-₹0.00</span>
+                </div>
+
+                <div class="totals-divider"></div>
+
+                <div class="grand-total-row">
+                    <span class="grand-total-label">Total Payable</span>
+                    <span id="tpl-total" class="grand-total-val">₹0.00</span>
+                </div>
+
+                <div id="tpl-row-coins-earned" class="totals-row is-hidden"> <!-- add class "is-hidden" to hide div -->
+                    <span>Coins Earned</span>
+                    <span id="tpl-coins-earned" class="totals-val coins-val">+0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="thank-you-box">
+            <div class="thank-you-title">Thank you for visiting us!</div>
+            <div class="thank-you-text">We look forward to serving you again. For inquiries or follow-up appointments,
+                please reach out to our team.</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="invoice-footer">
+            <p>This is a computer-generated tax invoice and receipt. No physical signature is required.</p>
+        </div>
+    </div>
+
+    <script src="template.js"></script>
+</body>
+
+</html>

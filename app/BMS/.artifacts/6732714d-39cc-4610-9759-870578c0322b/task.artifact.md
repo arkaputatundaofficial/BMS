@@ -1,0 +1,2 @@
+- [x] Modify `bottom_sheet_item.xml` to add `NestedScrollView`
+- [x] Verify build
